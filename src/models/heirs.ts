@@ -1,4 +1,4 @@
-export type HeirGender = "male" | "female" | "unknown";
+export type HeirGender = "male" | "female";
 
 export type HeirRelationship =
   | "spouse"
@@ -26,7 +26,12 @@ export type HeirRelationship =
   | "other"
   | "unknown";
 
-export type HeirStatus = "alive" | "deceased" | "missing" | "disqualified" | "unknown";
+export type HeirStatus =
+  | "alive"
+  | "deceased"
+  | "missing"
+  | "disqualified"
+  | "unknown";
 
 export type HeirPresence = "present" | "absent" | "unknown";
 
@@ -95,7 +100,11 @@ export function fraction(numerator: number, denominator: number = 1): Fraction {
 }
 
 export function isValidFraction(f: Fraction): boolean {
-  return f.denominator !== 0 && Number.isFinite(f.numerator) && Number.isFinite(f.denominator);
+  return (
+    f.denominator !== 0 &&
+    Number.isFinite(f.numerator) &&
+    Number.isFinite(f.denominator)
+  );
 }
 
 export function equalFractions(a: Fraction, b: Fraction): boolean {
@@ -121,20 +130,20 @@ export function fractionToNumber(f: Fraction): number {
 }
 
 export function sumShares(heirs: Heir[]): Fraction {
-  return heirs.reduce(
-    (acc, h) => {
-      const share = h.calculatedShare ?? emptyFraction();
-      return addFractions(acc, share);
-    },
-    emptyFraction()
-  );
+  return heirs.reduce((acc, h) => {
+    const share = h.calculatedShare ?? emptyFraction();
+    return addFractions(acc, share);
+  }, emptyFraction());
 }
 
 export function livingHeirs(heirs: Heir[]): Heir[] {
   return heirs.filter((h) => h.status === "alive" && h.presence === "present");
 }
 
-export function heirsByRelationship(heirs: Heir[], relationship: HeirRelationship): Heir[] {
+export function heirsByRelationship(
+  heirs: Heir[],
+  relationship: HeirRelationship,
+): Heir[] {
   return heirs.filter((h) => h.relationship === relationship);
 }
 
