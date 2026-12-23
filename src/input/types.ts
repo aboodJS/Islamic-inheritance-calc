@@ -5,8 +5,8 @@ import type {
   HeirPresence,
   HeirRelationship,
   HeirStatus,
-} from "../models/heirs.js";
-import type { EstateAmount } from "../models/amount.js";
+} from "../models/heirs.ts";
+import type { EstateAmount } from "../models/amount.ts";
 
 export interface ValidationError {
   field: string;
