@@ -1,4 +1,11 @@
-import type { Fraction, Heir } from "../models/heirs.ts";
+import type {
+  Fraction,
+  Heir,
+  HeirGender,
+  HeirPresence,
+  HeirRelationship,
+  HeirStatus,
+} from "../models/heirs.ts";
 import type { EstateAmount } from "../models/amount.ts";
 import { fraction, makeEstateAmount, makeHeir } from "../models/index.ts";
 import type {
